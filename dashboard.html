@@ -1,0 +1,1792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Content Dashboard — Gamil Mamdouh Portfolio</title>
+<meta name="robots" content="noindex, nofollow">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   TOKENS — mirrors the public portfolio's visual identity
+   ============================================================ */
+:root{
+  --dark:#05070b;
+  --dark-light:#0b1220;
+  --panel:#0d1420;
+  --panel-2:#0f1726;
+  --border:rgba(0,191,255,.14);
+  --border-strong:rgba(0,191,255,.32);
+
+  --electric-blue:#00BFFF;
+  --electric-blue-bright:#00E5FF;
+  --indigo:#6366f1;
+  --pink:#ec4899;
+  --teal:#14b8a6;
+  --green:#10b981;
+  --amber:#f59e0b;
+  --red:#f43f5e;
+
+  --white:#f2f6fb;
+  --muted:#8a95a8;
+  --muted-2:#5c6579;
+
+  --font-display:'Space Grotesk', sans-serif;
+  --font-body:'Inter', sans-serif;
+  --font-mono:'JetBrains Mono', monospace;
+
+  --radius-sm:8px;
+  --radius-md:14px;
+  --radius-lg:20px;
+  --ease:cubic-bezier(.16,.8,.24,1);
+  --sidebar-w:250px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+html,body{height:100%}
+body{
+  background:var(--dark);color:var(--white);font-family:var(--font-body);
+  -webkit-font-smoothing:antialiased;line-height:1.5;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+button{font:inherit;cursor:pointer;background:none;border:none;color:inherit}
+input,textarea,select{font:inherit;color:inherit}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:600;letter-spacing:-.01em}
+.mono{font-family:var(--font-mono)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--dark)}
+::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:10px}
+:focus-visible{outline:2px solid var(--electric-blue-bright);outline-offset:2px;border-radius:4px}
+
+/* ============================================================
+   LOGIN GATE
+   ============================================================ */
+#loginGate{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(0,191,255,.12), transparent 45%),
+    radial-gradient(circle at 80% 80%, rgba(99,102,241,.10), transparent 45%),
+    var(--dark);
+}
+.gate-card{
+  width:100%;max-width:400px;background:var(--panel);border:1px solid var(--border-strong);
+  border-radius:var(--radius-lg);padding:36px 32px;box-shadow:0 40px 100px -30px rgba(0,191,255,.2);
+}
+.gate-mark{
+  width:44px;height:44px;border-radius:10px;background:var(--dark-light);border:1px solid var(--border-strong);
+  display:flex;align-items:center;justify-content:center;color:var(--electric-blue-bright);
+  font-family:var(--font-mono);font-weight:600;margin-bottom:18px;
+}
+.gate-card h1{font-size:1.3rem;margin-bottom:6px}
+.gate-card p.sub{color:var(--muted);font-size:.86rem;margin-bottom:24px}
+.gate-warning{
+  display:flex;gap:10px;align-items:flex-start;font-size:.76rem;color:var(--amber);
+  border:1px dashed rgba(245,158,11,.4);background:rgba(245,158,11,.06);
+  border-radius:10px;padding:12px 14px;margin-top:20px;line-height:1.5;
+}
+.gate-warning svg{flex:none;margin-top:2px}
+#gateError{color:var(--red);font-size:.8rem;margin-top:10px;display:none}
+
+/* ============================================================
+   FORM PRIMITIVES
+   ============================================================ */
+.field{margin-bottom:16px}
+.field label{
+  display:flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:.7rem;
+  color:var(--muted);margin-bottom:8px;letter-spacing:.04em;text-transform:uppercase;
+}
+.field .req{color:var(--electric-blue-bright)}
+.field .hint{display:block;font-family:var(--font-body);text-transform:none;letter-spacing:0;color:var(--muted-2);font-size:.74rem;margin-top:5px}
+.field input[type="text"],.field input[type="email"],.field input[type="url"],
+.field input[type="password"],.field input[type="number"],.field textarea,.field select{
+  width:100%;background:var(--dark-light);border:1px solid var(--border);border-radius:9px;
+  padding:11px 13px;color:var(--white);font-size:.9rem;transition:.2s;
+}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--electric-blue);box-shadow:0 0 0 3px rgba(0,191,255,.12)}
+.field textarea{resize:vertical;min-height:88px}
+.field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a95a8' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:16px}
+.checkbox-field label.switch-row{
+  display:flex;align-items:center;gap:10px;cursor:pointer;text-transform:none;
+  font-family:var(--font-body);color:var(--white);font-size:.88rem;letter-spacing:0;
+}
+.file-field{background:var(--dark-light);border:1px solid var(--border);border-radius:9px;padding:12px}
+.file-empty{font-family:var(--font-mono);font-size:.76rem;color:var(--muted-2)}
+.image-field{background:var(--dark-light);border:1px solid var(--border);border-radius:9px;padding:12px}
+.image-preview-box{
+  width:100%;max-width:280px;aspect-ratio:16/10;border-radius:10px;overflow:hidden;
+  background:var(--panel);border:1px solid var(--border-strong);
+  display:flex;align-items:center;justify-content:center;
+}
+.image-preview-box img{width:100%;height:100%;object-fit:cover;display:block}
+.image-preview-empty{font-family:var(--font-mono);font-size:.64rem;color:var(--muted-2);text-align:center;padding:10px;letter-spacing:.04em}
+.file-chip{display:inline-flex;align-items:center;gap:8px;max-width:100%;color:var(--white);text-decoration:none}
+.file-chip img{width:40px;height:40px;object-fit:cover;border-radius:6px;border:1px solid var(--border-strong);flex:none}
+.file-chip-pdf svg{width:40px;height:40px;padding:8px;box-sizing:border-box;border-radius:6px;border:1px solid var(--border-strong);color:var(--electric-blue-bright);flex:none}
+.file-chip span{font-size:.82rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file-chip:hover span{color:var(--electric-blue-bright)}
+.switch-row input{display:none}
+.switch{width:38px;height:22px;border-radius:999px;background:var(--dark-light);border:1px solid var(--border-strong);position:relative;transition:.2s;flex:none}
+.switch::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--muted);transition:.2s}
+.switch-row input:checked + .switch{background:rgba(0,191,255,.25);border-color:var(--electric-blue)}
+.switch-row input:checked + .switch::after{transform:translateX(16px);background:var(--electric-blue-bright)}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:11px 20px;border-radius:9px;font-family:var(--font-mono);font-size:.8rem;font-weight:500;
+  transition:.2s var(--ease);white-space:nowrap;border:1px solid transparent;
+}
+.btn-primary{background:linear-gradient(135deg,var(--electric-blue),var(--electric-blue-bright));color:#03151f}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 10px 24px -10px rgba(0,191,255,.55)}
+.btn-ghost{border-color:var(--border-strong);background:rgba(0,191,255,.04);color:var(--white)}
+.btn-ghost:hover{border-color:var(--electric-blue);background:rgba(0,191,255,.1)}
+.btn-danger{border-color:rgba(244,63,94,.4);color:var(--red);background:rgba(244,63,94,.06)}
+.btn-danger:hover{border-color:var(--red);background:rgba(244,63,94,.14)}
+.btn-block{width:100%}
+.btn-sm{padding:7px 13px;font-size:.72rem}
+.btn-icon{width:32px;height:32px;padding:0;border:1px solid var(--border);border-radius:8px;color:var(--muted)}
+.btn-icon:hover{border-color:var(--electric-blue);color:var(--electric-blue-bright)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+
+/* ============================================================
+   APP SHELL
+   ============================================================ */
+#appShell{display:none;min-height:100vh}
+#appShell.on{display:flex}
+
+.sidebar{
+  width:var(--sidebar-w);flex:none;background:var(--panel);border-right:1px solid var(--border);
+  position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:22px 16px;z-index:20;
+}
+.brand{display:flex;align-items:center;gap:11px;padding:0 6px;margin-bottom:26px}
+.brand-mark{
+  width:36px;height:36px;border-radius:9px;background:var(--dark-light);border:1px solid var(--border-strong);
+  display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-weight:600;
+  color:var(--electric-blue-bright);font-size:.8rem;flex:none;
+}
+.brand-text{line-height:1.2}
+.brand-text strong{display:block;font-family:var(--font-display);font-size:.92rem}
+.brand-text span{display:block;font-family:var(--font-mono);font-size:.62rem;color:var(--muted);letter-spacing:.06em}
+
+.nav-group{margin-bottom:18px}
+.nav-group-label{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.1em;color:var(--muted-2);text-transform:uppercase;padding:0 10px;margin-bottom:8px}
+.nav-item{
+  display:flex;align-items:center;gap:11px;width:100%;padding:9px 10px;border-radius:8px;
+  color:var(--muted);font-size:.85rem;transition:.18s;text-align:left;
+}
+.nav-item svg{flex:none;opacity:.85}
+.nav-item:hover{color:var(--white);background:rgba(255,255,255,.03)}
+.nav-item.active{color:var(--electric-blue-bright);background:rgba(0,191,255,.09);border:1px solid var(--border-strong)}
+.nav-item .count{
+  margin-left:auto;font-family:var(--font-mono);font-size:.66rem;color:var(--muted-2);
+  background:var(--dark-light);border-radius:999px;padding:2px 7px;
+}
+.nav-item.active .count{color:var(--electric-blue-bright)}
+.sidebar-foot{margin-top:auto;display:flex;flex-direction:column;gap:8px;padding-top:14px;border-top:1px solid var(--border)}
+
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{
+  position:sticky;top:0;z-index:10;background:rgba(5,7,11,.85);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);padding:18px 30px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+}
+.topbar h2{font-size:1.15rem}
+.topbar .sub{color:var(--muted);font-size:.78rem;margin-top:2px}
+.topbar-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sync-pill{
+  display:flex;align-items:center;gap:7px;font-family:var(--font-mono);font-size:.72rem;color:var(--muted);
+  border:1px solid var(--border);border-radius:999px;padding:7px 12px;
+}
+.sync-dot{width:7px;height:7px;border-radius:50%;background:var(--muted-2)}
+.sync-dot.local{background:var(--amber)}
+.sync-dot.synced{background:var(--green);box-shadow:0 0 8px var(--green)}
+.sync-dot.error{background:var(--red)}
+.sync-dot.busy{background:var(--electric-blue-bright);animation:pulse-dot 1s ease-in-out infinite}
+@keyframes pulse-dot{0%,100%{opacity:1}50%{opacity:.3}}
+
+.content{padding:28px 30px 80px;max-width:1080px}
+.panel{display:none}
+.panel.on{display:block}
+.panel-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.panel-head h3{font-size:1.02rem;color:var(--muted)}
+.panel-head p{color:var(--muted-2);font-size:.8rem;margin-top:4px}
+
+/* overview cards */
+.grid-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:28px}
+.stat-card{border:1px solid var(--border);background:var(--panel);border-radius:var(--radius-md);padding:20px}
+.stat-card strong{display:block;font-family:var(--font-display);font-size:1.7rem;color:var(--electric-blue-bright)}
+.stat-card span{font-family:var(--font-mono);font-size:.68rem;color:var(--muted);letter-spacing:.04em}
+.setup-list{display:grid;gap:10px;margin-bottom:10px}
+.setup-item{
+  display:flex;gap:14px;align-items:flex-start;border:1px solid var(--border);background:var(--panel);
+  border-radius:var(--radius-md);padding:16px 18px;
+}
+.setup-num{
+  width:26px;height:26px;border-radius:50%;border:1px solid var(--border-strong);flex:none;
+  display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:.74rem;color:var(--electric-blue-bright);
+}
+.setup-item h4{font-size:.9rem;margin-bottom:4px}
+.setup-item p{color:var(--muted);font-size:.82rem}
+
+/* entity cards */
+.list{display:grid;gap:12px}
+.item-card{
+  border:1px solid var(--border);background:var(--panel);border-radius:var(--radius-md);
+  padding:16px 18px;display:flex;gap:14px;align-items:flex-start;justify-content:space-between;
+}
+.item-main{min-width:0}
+.item-main h4{font-size:.95rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.item-main .item-sub{color:var(--muted);font-size:.8rem;margin-top:3px}
+.item-main .item-desc{color:var(--muted-2);font-size:.8rem;margin-top:6px;max-width:60ch}
+.item-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.chip{
+  display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;
+  font-family:var(--font-mono);font-size:.66rem;border:1px solid var(--border);color:var(--muted);background:rgba(255,255,255,.02);
+}
+.chip.featured{color:var(--electric-blue-bright);border-color:var(--electric-blue-bright);background:rgba(0,191,255,.08)}
+.item-actions{display:flex;gap:6px;flex:none}
+
+.empty{
+  text-align:center;padding:50px 24px;border:1px dashed var(--border-strong);border-radius:var(--radius-md);color:var(--muted);
+}
+.empty svg{margin:0 auto 14px;color:var(--muted-2)}
+.empty h4{color:var(--white);margin-bottom:6px;font-size:1rem}
+.empty p{max-width:44ch;margin:0 auto 18px;font-size:.85rem}
+
+/* toolbar */
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.search-box{display:flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:9px;padding:9px 12px;background:var(--panel);min-width:220px}
+.search-box input{background:none;border:none;color:var(--white);width:100%;font-size:.85rem}
+.search-box svg{flex:none;color:var(--muted)}
+.filter-row{display:flex;flex-wrap:wrap;gap:7px}
+.filter-btn{padding:7px 13px;border-radius:999px;font-family:var(--font-mono);font-size:.7rem;border:1px solid var(--border);color:var(--muted)}
+.filter-btn.active{background:var(--electric-blue);border-color:var(--electric-blue);color:#03151f;font-weight:600}
+
+/* modal */
+.modal-overlay{
+  position:fixed;inset:0;z-index:300;background:rgba(2,4,8,.8);backdrop-filter:blur(6px);
+  display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;pointer-events:none;transition:.22s var(--ease);
+}
+.modal-overlay.open{opacity:1;pointer-events:auto}
+.modal{
+  background:var(--panel-2);border:1px solid var(--border-strong);border-radius:var(--radius-lg);
+  width:100%;max-width:540px;max-height:88vh;overflow-y:auto;transform:translateY(14px) scale(.98);transition:.25s var(--ease);
+  box-shadow:0 40px 100px -30px rgba(0,191,255,.25);
+}
+.modal-overlay.open .modal{transform:none}
+.modal-head{display:flex;justify-content:space-between;align-items:center;padding:22px 24px 0}
+.modal-head h3{font-size:1.08rem}
+.modal-body{padding:20px 24px 24px}
+.modal-foot{display:flex;justify-content:flex-end;gap:10px;padding:0 24px 24px}
+.modal.confirm .modal-body p{color:var(--muted);font-size:.88rem}
+
+/* code / export */
+.code-block{
+  background:var(--dark-light);border:1px solid var(--border);border-radius:var(--radius-md);
+  padding:16px 18px;font-family:var(--font-mono);font-size:.76rem;color:var(--muted);
+  white-space:pre-wrap;word-break:break-word;max-height:420px;overflow:auto;
+}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:760px){.two-col{grid-template-columns:1fr}}
+
+/* toast */
+.toast-wrap{position:fixed;bottom:22px;right:22px;z-index:500;display:flex;flex-direction:column;gap:10px}
+.toast{
+  background:var(--panel-2);border:1px solid var(--border-strong);border-left:3px solid var(--electric-blue);
+  border-radius:10px;padding:13px 17px;font-size:.84rem;min-width:230px;max-width:320px;
+  box-shadow:0 20px 50px -20px rgba(0,0,0,.6);animation:toast-in .25s var(--ease);
+}
+.toast.error{border-left-color:var(--red)}
+.toast.success{border-left-color:var(--green)}
+@keyframes toast-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* mobile */
+.mobile-topbar{display:none;position:sticky;top:0;z-index:30;background:var(--panel);border-bottom:1px solid var(--border);padding:14px 16px;align-items:center;justify-content:space-between}
+@media (max-width:900px){
+  #appShell.on{display:block}
+  .sidebar{position:fixed;left:0;top:0;bottom:0;transform:translateX(-100%);transition:.25s var(--ease);width:260px}
+  .sidebar.open{transform:none}
+  .mobile-topbar{display:flex}
+  .content{padding:20px 16px 70px}
+  .topbar{padding:10px 16px;justify-content:center}
+  .topbar > div:first-child{display:none}
+  .topbar-actions{width:100%;justify-content:center}
+}
+.sidebar-scrim{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:19}
+.sidebar-scrim.on{display:block}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     LOGIN GATE (real auth — Firebase Authentication)
+     ============================================================ -->
+<div id="loginGate">
+  <div class="gate-card">
+    <div class="gate-mark">GM</div>
+    <h1>Content Dashboard</h1>
+    <p class="sub">Sign in to manage the Gamil Mamdouh portfolio content.</p>
+    <div class="field">
+      <label for="gateEmail">Email</label>
+      <input id="gateEmail" type="email" placeholder="you@example.com" autocomplete="username">
+    </div>
+    <div class="field">
+      <label for="gatePass">Password</label>
+      <input id="gatePass" type="password" placeholder="Enter password" autocomplete="current-password">
+    </div>
+    <button class="btn btn-primary btn-block" id="gateSubmit">Sign in</button>
+    <p id="gateError">Incorrect email or password.</p>
+  </div>
+</div>
+
+<!-- ============================================================
+     APP SHELL
+     ============================================================ -->
+<div id="appShell">
+  <div class="sidebar-scrim" id="sidebarScrim"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <span class="brand-mark">GM</span>
+      <span class="brand-text"><strong>Gamil Mamdouh</strong><span>CONTENT DASHBOARD</span></span>
+    </div>
+
+    <nav>
+      <div class="nav-group">
+        <div class="nav-group-label">Overview</div>
+        <button class="nav-item active" data-panel="overview">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          Dashboard
+        </button>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-label">Content</div>
+        <button class="nav-item" data-panel="profile">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>
+          Profile
+        </button>
+        <button class="nav-item" data-panel="education">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m2 9 10-5 10 5-10 5-10-5Z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>
+          Journey <span class="count" data-count="education">0</span>
+        </button>
+        <button class="nav-item" data-panel="skills">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>
+          Skills <span class="count" data-count="skills">0</span>
+        </button>
+        <button class="nav-item" data-panel="projects">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+          Projects <span class="count" data-count="projects">0</span>
+        </button>
+        <button class="nav-item" data-panel="services">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.1-3.1a4 4 0 0 1-5.4 5.4L6.5 20.5a1.5 1.5 0 0 1-2-2l8.9-8.9a4 4 0 0 1 5.4-5.4l-3.1 3.1Z"/></svg>
+          Services <span class="count" data-count="services">0</span>
+        </button>
+        <button class="nav-item" data-panel="certificates">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 15c3.3 0 6-2.7 6-6s-2.7-6-6-6-6 2.7-6 6 2.7 6 6 6z"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg>
+          Certificates <span class="count" data-count="certificates">0</span>
+        </button>
+        <button class="nav-item" data-panel="stats">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18M7 15l4-5 3 3 5-7"/></svg>
+          Stats <span class="count" data-count="stats">0</span>
+        </button>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-label">System</div>
+        <button class="nav-item" data-panel="messages">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+          Messages
+        </button>
+        <button class="nav-item" data-panel="seo">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          SEO
+        </button>
+        <button class="nav-item" data-panel="api">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2a10 10 0 1 0 10 10M12 2v10l7-7"/></svg>
+          API &amp; Sync
+        </button>
+        <button class="nav-item" data-panel="export">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+          Export / Import
+        </button>
+      </div>
+    </nav>
+
+    <div class="sidebar-foot">
+      <a class="btn btn-ghost btn-sm btn-block" href="../index.html" target="_blank" rel="noopener">View live portfolio ↗</a>
+      <button class="btn btn-ghost btn-sm btn-block" id="logoutBtn">Log out</button>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="mobile-topbar">
+      <button class="btn-icon" id="menuToggle" aria-label="Open menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <strong class="mono" id="mobileTopTitle" style="font-size:.82rem">Dashboard</strong>
+      <span></span>
+    </div>
+
+    <header class="topbar">
+      <div>
+        <h2 id="pageTitle">Dashboard</h2>
+        <p class="sub" id="pageSub">Overview of your portfolio content</p>
+      </div>
+      <div class="topbar-actions">
+        <span class="sync-pill"><span class="sync-dot" id="syncDot"></span><span id="syncLabel">Not connected</span></span>
+        <button class="btn btn-ghost btn-sm" id="syncNowBtn">Sync now</button>
+        <button class="btn btn-primary btn-sm" id="quickExportBtn">Export JSON</button>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- OVERVIEW -->
+      <section class="panel on" data-panel="overview">
+        <div class="grid-cards">
+          <div class="stat-card"><strong data-stat="projects">0</strong><span>PROJECTS</span></div>
+          <div class="stat-card"><strong data-stat="certificates">0</strong><span>CERTIFICATES</span></div>
+          <div class="stat-card"><strong data-stat="skills">0</strong><span>SKILL GROUPS</span></div>
+          <div class="stat-card"><strong data-stat="education">0</strong><span>JOURNEY ENTRIES</span></div>
+          <div class="stat-card"><strong data-stat="services">0</strong><span>SERVICES</span></div>
+        </div>
+
+        <div class="panel-head"><div><h3>How this stays in sync</h3><p>This dashboard and the live portfolio share one Firestore document.</p></div></div>
+        <div class="setup-list">
+          <div class="setup-item">
+            <span class="setup-num">1</span>
+            <div><h4>Edit your content here</h4><p>Everything you change in Journey, Skills, Projects, Services, Certificates and Stats saves to this browser instantly — nothing is lost on refresh.</p></div>
+          </div>
+          <div class="setup-item">
+            <span class="setup-num">2</span>
+            <div><h4>Auto-synced to Firestore</h4><p>A moment after each edit, the same data pushes to Firebase Firestore automatically — see the sync indicator at the top right, or open <strong>API &amp; Sync</strong> for manual push/pull.</p></div>
+          </div>
+          <div class="setup-item">
+            <span class="setup-num">3</span>
+            <div><h4>The portfolio reads it live</h4><p><code class="mono">index.html</code> reads the same Firestore document on every page load — no copy/pasting JSON, no extra setup on that end.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROFILE -->
+      <section class="panel" data-panel="profile">
+        <div class="panel-head"><div><h3>Profile</h3><p>Matches <code class="mono">DATA.profile</code> in the portfolio.</p></div></div>
+        <div class="field"><label>Full name <span class="req">*</span></label><input type="text" id="p_name"></div>
+        <div class="field"><label>Short display name <span class="req">*</span></label><input type="text" id="p_shortName"><span class="hint">Used in the navbar brand and footer.</span></div>
+        <div class="field"><label>Contact email <span class="req">*</span></label><input type="email" id="p_email"></div>
+        <div class="field">
+          <label>Profile photo</label>
+          <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+            <div id="photoPreviewWrap" style="width:128px;height:128px;border-radius:50%;overflow:hidden;background:var(--dark-light);border:1px solid var(--border-strong);flex:none;display:flex;align-items:center;justify-content:center">
+              <img id="photoPreview" src="" alt="" style="width:100%;height:100%;object-fit:cover;display:none">
+              <span id="photoPreviewEmpty" style="font-family:var(--font-mono);font-size:.62rem;color:var(--muted-2);text-align:center;padding:6px;letter-spacing:.04em">NO PHOTO</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-start">
+              <input type="file" id="p_photoInput" accept="image/*" style="display:none">
+              <div style="display:flex;gap:8px">
+                <button type="button" class="btn btn-ghost btn-sm" id="p_photoBtn">Upload photo</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="p_photoRemoveBtn">Remove</button>
+              </div>
+              <span class="hint">JPG or PNG, resized automatically. Replaces the circuit graphic in the portfolio's hero section. Saved and synced the same way as the rest of the profile.</span>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-primary" id="saveProfileBtn">Save profile</button>
+      </section>
+
+      <!-- EDUCATION / JOURNEY -->
+      <section class="panel" data-panel="education">
+        <div class="panel-head">
+          <div><h3>Journey / Education</h3><p>Matches <code class="mono">DATA.education</code> — powers the timeline.</p></div>
+          <button class="btn btn-primary btn-sm" id="addEducationBtn">+ Add entry</button>
+        </div>
+        <div class="list" id="educationList"></div>
+      </section>
+
+      <!-- SKILLS -->
+      <section class="panel" data-panel="skills">
+        <div class="panel-head">
+          <div><h3>Skill categories</h3><p>Matches <code class="mono">DATA.skills</code>. Custom category names still render, but the icon only changes for Embedded / Robotics / Programming / Web.</p></div>
+          <button class="btn btn-primary btn-sm" id="addSkillBtn">+ Add category</button>
+        </div>
+        <div class="list" id="skillsList"></div>
+      </section>
+
+      <!-- SERVICES -->
+      <section class="panel" data-panel="services">
+        <div class="panel-head">
+          <div><h3>Services</h3><p>Matches <code class="mono">DATA.services</code>.</p></div>
+          <button class="btn btn-primary btn-sm" id="addServiceBtn">+ Add service</button>
+        </div>
+        <div class="list" id="servicesList"></div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section class="panel" data-panel="projects">
+        <div class="panel-head">
+          <div><h3>Projects</h3><p>Matches <code class="mono">DATA.projects</code>.</p></div>
+          <button class="btn btn-primary btn-sm" id="addProjectBtn">+ Add project</button>
+        </div>
+        <div class="toolbar">
+          <div class="filter-row" id="projectFilterRow"></div>
+          <div class="search-box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input type="text" id="projectSearch" placeholder="Search projects…"></div>
+        </div>
+        <div class="list" id="projectsList"></div>
+      </section>
+
+      <!-- CERTIFICATES -->
+      <section class="panel" data-panel="certificates">
+        <div class="panel-head">
+          <div><h3>Certificates</h3><p>Matches <code class="mono">DATA.certificates</code>. Built to stay usable well past 34 entries.</p></div>
+          <button class="btn btn-primary btn-sm" id="addCertBtn">+ Add certificate</button>
+        </div>
+        <div class="toolbar">
+          <div class="filter-row" id="certFilterRow"></div>
+          <div class="search-box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input type="text" id="certSearch" placeholder="Search certificates…"></div>
+        </div>
+        <div class="list" id="certList"></div>
+      </section>
+
+      <!-- STATS -->
+      <section class="panel" data-panel="stats">
+        <div class="panel-head">
+          <div><h3>Stats strip</h3><p>Matches <code class="mono">DATA.stats</code> — the count-up numbers.</p></div>
+          <button class="btn btn-primary btn-sm" id="addStatBtn">+ Add stat</button>
+        </div>
+        <div class="list" id="statsList"></div>
+      </section>
+
+      <!-- MESSAGES -->
+      <section class="panel" data-panel="messages">
+        <div class="panel-head"><div><h3>Contact messages</h3><p>Submissions from the portfolio's contact form.</p></div></div>
+        <div class="empty">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+          <h4>Nothing to show — and that's expected</h4>
+          <p>The portfolio's contact form currently opens the visitor's email client directly (<span class="mono">mailto:</span>); it doesn't send messages anywhere for this dashboard to store. To collect messages here, the form would need to submit to a backend endpoint or a form service (e.g. Formspree, EmailJS, or your own API route) — which means editing the portfolio, so it's left as-is for now.</p>
+        </div>
+      </section>
+
+      <!-- SEO -->
+      <section class="panel" data-panel="seo">
+        <div class="panel-head"><div><h3>SEO</h3><p>Staged for later — the portfolio's current <code class="mono">&lt;head&gt;</code> tags are static and not yet wired to this data.</p></div></div>
+        <div class="field"><label>Page title</label><input type="text" id="seo_title"></div>
+        <div class="field"><label>Meta description</label><textarea id="seo_desc"></textarea></div>
+        <div class="field"><label>Open Graph image URL</label><input type="url" id="seo_image"><span class="hint">A 1200×630 image works best for social share previews.</span></div>
+        <button class="btn btn-primary" id="saveSeoBtn">Save SEO settings</button>
+      </section>
+
+      <!-- API & SYNC -->
+      <section class="panel" data-panel="api">
+        <div class="panel-head"><div><h3>API &amp; Sync</h3><p>This dashboard reads and writes Firebase Firestore — the same document <code class="mono">index.html</code> reads on the live portfolio.</p></div></div>
+
+        <div class="setup-list">
+          <div class="setup-item"><span class="setup-num">1</span><div><h4>Every edit auto-syncs</h4><p>Changes save to this browser immediately, then push to Firestore automatically ~700ms after you stop editing (debounced, so rapid changes collapse into one request).</p></div></div>
+          <div class="setup-item"><span class="setup-num">2</span><div><h4>Only signed-in accounts can write</h4><p>Firestore Security Rules require a valid sign-in (see the login screen) to write this document. Anyone — including portfolio visitors — can read it, but only accounts added under Firebase Authentication → Users can change it.</p></div></div>
+          <div class="setup-item"><span class="setup-num">3</span><div><h4>Manage access</h4><p>Add or remove who can sign in to this dashboard from the <a href="https://console.firebase.google.com/project/gamilport-admin/authentication/users" target="_blank" rel="noopener" style="color:var(--electric-blue-bright)">Firebase Console → Authentication → Users</a>.</p></div></div>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">
+          <button class="btn btn-primary btn-sm" id="pushFirestoreBtn">Push now</button>
+          <button class="btn btn-ghost btn-sm" id="pullFirestoreBtn">Pull latest</button>
+        </div>
+      </section>
+
+      <!-- EXPORT / IMPORT -->
+      <section class="panel" data-panel="export">
+        <div class="panel-head"><div><h3>Export / Import</h3><p>The JSON below matches the portfolio's <code class="mono">DATA</code> object shape exactly.</p></div></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px">
+          <button class="btn btn-primary btn-sm" id="copyJsonBtn">Copy JSON</button>
+          <button class="btn btn-ghost btn-sm" id="downloadJsonBtn">Download .json</button>
+          <button class="btn btn-ghost btn-sm" id="refreshJsonBtn">Refresh preview</button>
+        </div>
+        <pre class="code-block" id="jsonPreview"></pre>
+
+        <h4 style="font-size:.92rem;margin:26px 0 10px;color:var(--electric-blue-bright)">Import</h4>
+        <p style="color:var(--muted);font-size:.85rem;margin-bottom:10px">Paste previously exported JSON here to load it into this dashboard (overwrites current content).</p>
+        <textarea id="importBox" style="width:100%;min-height:140px;background:var(--dark-light);border:1px solid var(--border);border-radius:9px;padding:14px;color:var(--white);font-family:var(--font-mono);font-size:.78rem" placeholder="Paste JSON here…"></textarea>
+        <button class="btn btn-ghost btn-sm" id="importJsonBtn" style="margin-top:10px">Load JSON</button>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     GENERIC ITEM MODAL (add/edit)
+     ============================================================ -->
+<div class="modal-overlay" id="itemModal">
+  <div class="modal">
+    <div class="modal-head"><h3 id="itemModalTitle">Add item</h3><button class="btn-icon" id="itemModalClose"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <div class="modal-body" id="itemModalBody"></div>
+    <div class="modal-foot"><button class="btn btn-ghost btn-sm" id="itemModalCancel">Cancel</button><button class="btn btn-primary btn-sm" id="itemModalSave">Save</button></div>
+  </div>
+</div>
+
+<!-- CONFIRM MODAL -->
+<div class="modal-overlay" id="confirmModal">
+  <div class="modal confirm" style="max-width:400px">
+    <div class="modal-head"><h3 id="confirmTitle">Delete this?</h3></div>
+    <div class="modal-body"><p id="confirmBody">This can't be undone.</p></div>
+    <div class="modal-foot"><button class="btn btn-ghost btn-sm" id="confirmCancel">Cancel</button><button class="btn btn-danger btn-sm" id="confirmOk">Delete</button></div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<!-- Firebase (Auth + Firestore + Realtime Database) -->
+<script src="https://www.gstatic.com/firebasejs/12.16.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/12.16.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/12.16.0/firebase-database-compat.js"></script>
+
+<script>
+/* ============================================================
+   FIREBASE INIT
+   This config is not a secret — it's fine embedded in client
+   code. Real protection comes from Firestore Security Rules
+   (public read, signed-in write only) and from Authentication
+   requiring a real email/password sign-in below.
+   ============================================================ */
+const firebaseConfig = {
+  apiKey: "AIzaSyDKccKQUuXMVNzBk9I-mKOCRAQkTHgklyI",
+  authDomain: "gamilport-admin.firebaseapp.com",
+  projectId: "gamilport-admin",
+  storageBucket: "gamilport-admin.firebasestorage.app",
+  // NOTE: verify this against Realtime Database → look at the URL shown
+  // at the top of the console once the DB is created. If you picked a
+  // region other than the US default, it will look like
+  // "https://gamilport-admin-default-rtdb.<region>.firebasedatabase.app"
+  // instead — swap it in here if so, or the pointer/file lookups below
+  // will silently fail.
+  databaseURL: "https://gamilport-admin-default-rtdb.firebaseio.com",
+  messagingSenderId: "223009469627",
+  appId: "1:223009469627:web:5970f613bd1c1a9ccba59e",
+  measurementId: "G-VBSSGHG0NB"
+};
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+const rtdb = firebase.database();
+const PORTFOLIO_DOC = db.collection('portfolio').doc('content');
+/* ============================================================
+   CONFIG
+   ============================================================ */
+const STORAGE_KEY = 'gm_dashboard_data_v1'; // local offline cache only
+
+/* ============================================================
+   DEFAULT DATA — mirrors the portfolio's DATA object 1:1 so the
+   exported JSON can be pasted straight back into it.
+   ============================================================ */
+function defaultData(){
+  return {
+    profile:{ name:"Gamil Mamdouh Elgamil Asham", shortName:"Gamil Mamdouh", email:"your.email@example.com", photo:"" },
+    education:[
+      { id:"stem", title:"STEM Schools", org:"STEM Education Track", duration:"Ongoing", featured:false,
+        body:"Studying at STEM Schools, working on practical engineering, embedded systems, electronics, programming, and scientific projects rather than purely theoretical coursework.",
+        tags:["Engineering","Electronics","Programming","Scientific Projects"] },
+      { id:"deci", title:"Digital Egypt Cubs Initiative (DECI)", org:"Embedded Systems & Robotics Specialization", duration:"3 Years", featured:true,
+        body:"A three-year, practical technical training track specializing in Embedded Systems & Robotics — covering embedded systems, robotics, electronics, sensors, microcontrollers, programming, hardware and prototyping.",
+        tags:["Embedded Systems","Robotics","Electronics","Sensors","Microcontrollers","Prototyping"] },
+      { id:"continuous", title:"Continuous Learning", org:"Self-directed & project-based", duration:"Ongoing", featured:false,
+        body:"Extending embedded and robotics fundamentals into IoT, automation, and full web development — building complete projects end to end, from sensor to interface.",
+        tags:["IoT","Automation","Web Development"] }
+    ],
+    skills:[
+      { key:"embedded", name:"Embedded Systems", accent:"var(--electric-blue)", desc:"Low-level, sensor and microcontroller-driven development.",
+        items:["ESP32","Microcontrollers","Sensors","Hall Effect Sensors","Electronics","IoT","Embedded Programming","UART","I2C","SPI","PWM","ADC"] },
+      { key:"robotics", name:"Robotics", accent:"var(--teal)", desc:"Turning sensing into physical action and control.",
+        items:["Robotics","Sensors","Actuators","Control","Automation","Prototyping"] },
+      { key:"programming", name:"Programming", accent:"var(--indigo)", desc:"Languages used across embedded and web projects.",
+        items:["Python","C++","JavaScript","MicroPython","HTML","CSS"] },
+      { key:"web", name:"Web Development", accent:"var(--pink)", desc:"Building the interfaces and platforms on top of hardware projects.",
+        items:["Frontend","Backend","Responsive Design","Database Applications","UI/UX"] }
+    ],
+    services:[
+      { name:"Embedded Systems Development", desc:"Sensor and microcontroller-based builds, from prototype to working device." },
+      { name:"Robotics & Automation", desc:"Control logic and automation that turns sensor data into physical action." },
+      { name:"IoT Solutions", desc:"Connecting embedded devices so their data is usable in real time." },
+      { name:"Web Application Development", desc:"Frontend and backend interfaces, dashboards, and platforms." }
+    ],
+    projects:[
+      { id:"voltmeter", title:"Digital Voltmeter", category:"Embedded", featured:false,
+        summary:"An early embedded systems build that measures and displays voltage digitally.",
+        details:"Built during my early Embedded Systems and Electronics learning, this project measures voltage and displays the reading digitally, forming an early foundation in analog-to-digital measurement and embedded display logic.",
+        tags:["Embedded","Electronics","ADC"] },
+      { id:"smartcart", title:"Smart Cart System", category:"IoT", featured:false,
+        summary:"A smart cart system designed for malls and public places.",
+        details:"A complete smart cart system intended for use in malls and public places, combining embedded hardware with practical tracking and automation concepts for retail environments.",
+        tags:["Embedded","IoT","Automation"] },
+      { id:"rollmeter", title:"Rollmeter", category:"Robotics", featured:true,
+        summary:"A digital measuring wheel that converts wheel rotation into surface distance.",
+        details:"Rollmeter is a digital measuring wheel built with an ESP32 and Hall Effect sensors and magnets mounted on the wheel. As the wheel rotates, the Hall Effect sensors detect each magnet passing by, and the embedded program converts the number of detected rotations into a measured surface distance.",
+        tags:["ESP32","Hall Effect Sensors","Embedded Programming","Robotics"] },
+      { id:"irrigation", title:"Smart Irrigation System", category:"IoT", featured:true,
+        summary:"An intelligent irrigation system monitoring soil and environmental conditions.",
+        details:"An intelligent irrigation system that monitors soil moisture, temperature, soil dryness, and soil mineral-related measurements. It brings together embedded systems, IoT, smart agriculture, and automation to inform irrigation decisions from real sensor data.",
+        tags:["Embedded Systems","IoT","Smart Agriculture","Automation"] },
+      { id:"examplatform", title:"Online Examination Platform", category:"Web", featured:false,
+        summary:"A web-based examination platform for teachers and students.",
+        details:"A web-based examination platform built for teachers and students, covering online exams, data management, teacher and student functionality, and a responsive UI end to end.",
+        tags:["Web Development","Frontend","Backend","Database"] }
+    ],
+    certificates:[],
+    stats:[
+      { value:"3", suffix:"", label:"YEARS · DECI EMBEDDED & ROBOTICS" },
+      { value:"5", suffix:"+", label:"HANDS-ON PROJECTS" },
+      { value:"2", suffix:"", label:"CORE ENGINEERING DISCIPLINES" },
+      { value:"12", suffix:"+", label:"TECHNOLOGIES USED" }
+    ],
+    seo:{ title:"", desc:"", image:"" }
+  };
+}
+
+let DATA = null;
+let syncState = 'local'; // local | synced | busy | error
+let activeProjectFilter = 'All';
+let activeCertFilter = 'All';
+
+/* ============================================================
+   UTIL
+   ============================================================ */
+function el(tag, cls, html){ const e = document.createElement(tag); if(cls) e.className = cls; if(html!==undefined) e.innerHTML = html; return e; }
+function esc(str){ return String(str==null?'':str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+function uid(prefix){ return prefix + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+function toast(msg, type){
+  const wrap = document.getElementById('toastWrap');
+  const t = el('div','toast'+(type?(' '+type):''), esc(msg));
+  wrap.appendChild(t);
+  setTimeout(()=>{ t.style.opacity='0'; t.style.transform='translateY(6px)'; t.style.transition='.25s'; setTimeout(()=>t.remove(),250); }, 3000);
+}
+function persistLocal(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(DATA)); setSync('local'); refreshCounts(); }
+function setSync(state){
+  syncState = state;
+  const dot = document.getElementById('syncDot');
+  const label = document.getElementById('syncLabel');
+  dot.className = 'sync-dot ' + (state==='busy'?'busy':state==='synced'?'synced':state==='error'?'error':'local');
+  label.textContent = state==='busy' ? 'Syncing…' : state==='synced' ? 'Synced to Firestore' : state==='error' ? 'Sync error' : 'Saved locally';
+}
+
+/* ============================================================
+   AUTO-SYNC
+   ------------------------------------------------------------
+   Every edit saves to localStorage immediately (persistLocal, so
+   nothing is lost on refresh even offline), then pushes to
+   Firestore automatically, debounced 700ms so rapid changes (like
+   reordering several items) collapse into a single write.
+   ============================================================ */
+let autoSyncTimer = null;
+async function syncToFirestore(){
+  setSync('busy');
+  try{
+    await PORTFOLIO_DOC.set(exportableData());
+    setSync('synced');
+    return true;
+  }catch(err){
+    setSync('error');
+    toast('Auto-sync to Firestore failed: ' + err.message, 'error');
+    return false;
+  }
+}
+function commit(){
+  persistLocal();
+  clearTimeout(autoSyncTimer);
+  setSync('busy');
+  autoSyncTimer = setTimeout(syncToFirestore, 700);
+}
+
+/* ============================================================
+   INIT / LOGIN
+   ============================================================ */
+function boot(){
+  const savedData = localStorage.getItem(STORAGE_KEY);
+  DATA = savedData ? JSON.parse(savedData) : defaultData();
+  if(!DATA.seo) DATA.seo = { title:'', desc:'', image:'' };
+  if(DATA.profile && DATA.profile.photo === undefined) DATA.profile.photo = '';
+  setSync('local');
+  renderAll();
+}
+
+document.getElementById('gateSubmit').addEventListener('click', attemptLogin);
+document.getElementById('gatePass').addEventListener('keydown', e => { if(e.key==='Enter') attemptLogin(); });
+document.getElementById('gateEmail').addEventListener('keydown', e => { if(e.key==='Enter') attemptLogin(); });
+function attemptLogin(){
+  const email = document.getElementById('gateEmail').value.trim();
+  const pass = document.getElementById('gatePass').value;
+  document.getElementById('gateError').style.display = 'none';
+  const btn = document.getElementById('gateSubmit');
+  btn.disabled = true;
+  auth.signInWithEmailAndPassword(email, pass)
+    .catch(err=>{
+      document.getElementById('gateError').textContent = 'Sign-in failed: ' + err.message;
+      document.getElementById('gateError').style.display = 'block';
+    })
+    .finally(()=>{ btn.disabled = false; });
+}
+// Firebase persists the session itself (survives refresh) — this fires
+// on load and on every sign-in/sign-out.
+auth.onAuthStateChanged(user=>{
+  if(user){ unlockApp(); } else { lockApp(); }
+});
+function unlockApp(){
+  document.getElementById('loginGate').style.display = 'none';
+  document.getElementById('appShell').classList.add('on');
+}
+function lockApp(){
+  document.getElementById('appShell').classList.remove('on');
+  document.getElementById('loginGate').style.display = 'flex';
+  document.getElementById('gatePass').value = '';
+}
+document.getElementById('logoutBtn').addEventListener('click', ()=>{
+  auth.signOut();
+});
+
+/* ============================================================
+   NAV
+   ============================================================ */
+const titles = {
+  overview:['Dashboard','Overview of your portfolio content'],
+  profile:['Profile','Name and contact details'],
+  education:['Journey / Education','The timeline shown on the portfolio'],
+  skills:['Skills','Skill categories and tags'],
+  services:['Services','What you offer'],
+  projects:['Projects','Your project case studies'],
+  certificates:['Certificates','Your credential library'],
+  stats:['Stats strip','The count-up numbers'],
+  messages:['Messages','Contact form submissions'],
+  seo:['SEO','Search and social preview metadata'],
+  api:['API & Sync','Connect a cloud data store'],
+  export:['Export / Import','Move data in and out of this dashboard']
+};
+document.querySelectorAll('.nav-item[data-panel]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.nav-item[data-panel]').forEach(b=>b.classList.toggle('active', b===btn));
+    document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on', p.dataset.panel === btn.dataset.panel));
+    document.getElementById('pageTitle').textContent = titles[btn.dataset.panel][0];
+    document.getElementById('pageSub').textContent = titles[btn.dataset.panel][1];
+    document.getElementById('mobileTopTitle').textContent = titles[btn.dataset.panel][0];
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('sidebarScrim').classList.remove('on');
+    if(btn.dataset.panel === 'export') refreshJsonPreview();
+  });
+});
+document.getElementById('menuToggle').addEventListener('click', ()=>{
+  document.getElementById('sidebar').classList.add('open');
+  document.getElementById('sidebarScrim').classList.add('on');
+});
+document.getElementById('sidebarScrim').addEventListener('click', ()=>{
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebarScrim').classList.remove('on');
+});
+
+/* ============================================================
+   GENERIC MODAL FORM
+   ============================================================ */
+let currentSave = null;
+function fieldHtml(f, value){
+  const req = f.required ? '<span class="req">*</span>' : '';
+  const label = `<label>${esc(f.label)} ${req}</label>`;
+  const hint = f.hint ? `<span class="hint">${esc(f.hint)}</span>` : '';
+  if(f.type === 'textarea'){
+    return `<div class="field">${label}<textarea id="f_${f.key}" placeholder="${esc(f.placeholder||'')}">${esc(value||'')}</textarea>${hint}</div>`;
+  }
+  if(f.type === 'checkbox'){
+    return `<div class="field checkbox-field"><label class="switch-row"><input type="checkbox" id="f_${f.key}" ${value?'checked':''}><span class="switch"></span>${esc(f.label)}</label>${hint}</div>`;
+  }
+  if(f.type === 'select'){
+    const opts = f.options.map(o=>`<option value="${esc(o.value)}" ${o.value===value?'selected':''}>${esc(o.label)}</option>`).join('');
+    return `<div class="field">${label}<select id="f_${f.key}">${opts}</select>${hint}</div>`;
+  }
+  if(f.type === 'tags'){
+    const v = Array.isArray(value) ? value.join(', ') : (value||'');
+    return `<div class="field">${label}<input type="text" id="f_${f.key}" value="${esc(v)}" placeholder="${esc(f.placeholder||'Comma-separated')}">${hint || '<span class="hint">Comma-separated list.</span>'}</div>`;
+  }
+  if(f.type === 'image'){
+    return `<div class="field">${label}
+      <input type="hidden" id="f_${f.key}" value="${esc(value||'')}">
+      <div class="image-field" id="imagefield_${f.key}">
+        <div class="image-preview-box" id="imagepreview_${f.key}">${imagePreviewInnerHtml(value)}</div>
+        <div style="display:flex;gap:8px;margin-top:10px">
+          <input type="file" id="imageinput_${f.key}" accept="image/*" style="display:none">
+          <button type="button" class="btn btn-ghost btn-sm" id="imagebtn_${f.key}">${value ? 'Change image' : 'Upload image'}</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="imageremovebtn_${f.key}">Remove</button>
+        </div>
+      </div>
+      ${hint || '<span class="hint">JPG or PNG, resized automatically.</span>'}
+    </div>`;
+  }
+  if(f.type === 'file'){
+    return `<div class="field">${label}
+      <input type="hidden" id="f_${f.key}" value="${esc(value||'')}">
+      <div class="file-field" id="filefield_${f.key}">
+        <div id="filepreview_${f.key}">${value ? fileChipHtml(value) : '<span class="file-empty">No file attached</span>'}</div>
+        <div style="display:flex;gap:8px;margin-top:10px">
+          <input type="file" id="fileinput_${f.key}" accept="image/*,application/pdf" style="display:none">
+          <button type="button" class="btn btn-ghost btn-sm" id="filebtn_${f.key}">Upload file</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="fileremovebtn_${f.key}">Remove</button>
+        </div>
+      </div>
+      ${hint || '<span class="hint">Image or PDF, up to 10MB.</span>'}
+    </div>`;
+  }
+  const type = f.type || 'text';
+  return `<div class="field">${label}<input type="${type}" id="f_${f.key}" value="${esc(value||'')}" placeholder="${esc(f.placeholder||'')}">${hint}</div>`;
+}
+/* ------------------------------------------------------------
+   FILE UPLOADS (base64 in Realtime Database — no Storage/billing)
+   Used by the 'file' field type above — for attaching a project
+   documentation file or a certificate image/PDF. Storage was
+   dropped because Firebase now requires the paid Blaze plan just
+   to enable a Storage bucket. Instead:
+     - the file is read client-side into a base64 data URL
+       (images are resized/compressed via canvas first, same as
+       the profile photo below; PDFs can't be compressed so they
+       stay raw, capped smaller to keep them well under limits)
+     - that data URL is written to Realtime Database under
+       files/{fileId}, which has no per-document size ceiling
+       like Firestore's ~1MB cap
+     - only a small POINTER string ("rtdb:{fileId}") is stored in
+       the Firestore field — keeping the single shared portfolio
+       document tiny no matter how many files are attached
+   Resolved records are cached in-memory (fileRecordCache) so
+   reopening the same item's edit form doesn't re-fetch.
+   ------------------------------------------------------------ */
+const RTDB_PTR_PREFIX = 'rtdb:';
+const fileRecordCache = new Map();
+function isRtdbPointer(v){ return typeof v === 'string' && v.startsWith(RTDB_PTR_PREFIX); }
+function readFileAsDataUrl(file){
+  return new Promise((resolve, reject)=>{
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(new Error('Could not read that file.'));
+    reader.readAsDataURL(file);
+  });
+}
+async function resolveFilePointer(pointer){
+  if(fileRecordCache.has(pointer)) return fileRecordCache.get(pointer);
+  const key = pointer.slice(RTDB_PTR_PREFIX.length);
+  const snap = await rtdb.ref('files/' + key).once('value');
+  const rec = snap.exists() ? snap.val() : null;
+  fileRecordCache.set(pointer, rec);
+  return rec;
+}
+// Legacy fallback: old items saved before this change still hold a real
+// Firebase Storage https:// URL in the field — keep reading those fine.
+function fileKindFromUrl(url){
+  const clean = decodeURIComponent(url.split('?')[0]);
+  return /\.pdf$/i.test(clean) ? 'pdf' : 'image';
+}
+function fileNameFromUrl(url){
+  const clean = decodeURIComponent(url.split('?')[0]).split('/').pop() || 'file';
+  return clean.replace(/^\d+-[a-z0-9]+-/,'');
+}
+function fileChipHtmlLegacyUrl(url){
+  const kind = fileKindFromUrl(url);
+  const name = esc(fileNameFromUrl(url));
+  if(kind === 'image'){
+    return `<a href="${esc(url)}" target="_blank" rel="noopener" class="file-chip"><img src="${esc(url)}" alt=""><span>${name}</span></a>`;
+  }
+  return `<a href="${esc(url)}" target="_blank" rel="noopener" class="file-chip file-chip-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M9 15h6M9 11h2"/></svg><span>${name}</span></a>`;
+}
+function fileChipHtmlResolved(dataUrl, kind, name){
+  const label = esc(name || (kind === 'pdf' ? 'file.pdf' : 'file'));
+  if(kind === 'image'){
+    return `<a href="${esc(dataUrl)}" target="_blank" rel="noopener" class="file-chip"><img src="${esc(dataUrl)}" alt=""><span>${label}</span></a>`;
+  }
+  return `<a href="${esc(dataUrl)}" target="_blank" rel="noopener" class="file-chip file-chip-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M9 15h6M9 11h2"/></svg><span>${label}</span></a>`;
+}
+// Renders whatever we can synchronously for a stored field value; pointers
+// resolve a moment later via hydrateFilePreviews() once the modal is open.
+function fileChipHtml(value){
+  if(!value) return '<span class="file-empty">No file attached</span>';
+  if(isRtdbPointer(value)) return '<span class="file-empty" data-loading="1">Loading preview…</span>';
+  return fileChipHtmlLegacyUrl(value);
+}
+// Same idea as fileChipHtml() above, but for the dedicated project 'image'
+// field: always a plain <img> filling the preview box (never a PDF icon).
+function imagePreviewInnerHtml(value){
+  if(!value) return '<span class="image-preview-empty">NO IMAGE</span>';
+  if(isRtdbPointer(value)) return '<span class="image-preview-empty" data-loading="1">Loading preview…</span>';
+  return `<img src="${esc(value)}" alt="">`;
+}
+async function hydrateFilePreviews(schema, data){
+  if(!data) return;
+  for(const f of schema){
+    if(f.type !== 'file') continue;
+    const value = data[f.key];
+    if(!isRtdbPointer(value)) continue;
+    const preview = document.getElementById('filepreview_'+f.key);
+    if(!preview) continue;
+    try{
+      const rec = await resolveFilePointer(value);
+      preview.innerHTML = rec ? fileChipHtmlResolved(rec.dataUrl, rec.kind, rec.name) : '<span class="file-empty">File not found — it may have been removed from the database.</span>';
+    }catch(err){
+      preview.innerHTML = '<span class="file-empty">Could not load preview: ' + esc(err.message) + '</span>';
+    }
+  }
+}
+// Same pointer-resolution pattern as hydrateFilePreviews() above, but for
+// 'image' fields — resolves straight to an <img>, and flips the upload
+// button's label to "Change image" once a real image is confirmed present.
+async function hydrateImagePreviews(schema, data){
+  if(!data) return;
+  for(const f of schema){
+    if(f.type !== 'image') continue;
+    const value = data[f.key];
+    if(!isRtdbPointer(value)) continue;
+    const preview = document.getElementById('imagepreview_'+f.key);
+    const btn = document.getElementById('imagebtn_'+f.key);
+    if(!preview) continue;
+    try{
+      const rec = await resolveFilePointer(value);
+      if(rec){
+        preview.innerHTML = `<img src="${esc(rec.dataUrl)}" alt="">`;
+        if(btn) btn.textContent = 'Change image';
+      } else {
+        preview.innerHTML = '<span class="image-preview-empty">Image not found — it may have been removed from the database.</span>';
+      }
+    }catch(err){
+      preview.innerHTML = '<span class="image-preview-empty">Could not load preview.</span>';
+    }
+  }
+}
+function wireFileField(key){
+  const btn = document.getElementById('filebtn_'+key);
+  const removeBtn = document.getElementById('fileremovebtn_'+key);
+  const input = document.getElementById('fileinput_'+key);
+  const hidden = document.getElementById('f_'+key);
+  const preview = document.getElementById('filepreview_'+key);
+  if(!btn || !input) return;
+  btn.addEventListener('click', ()=> input.click());
+  input.addEventListener('change', async ()=>{
+    const file = input.files[0];
+    input.value = '';
+    if(!file) return;
+    const isImage = file.type.startsWith('image/');
+    const isPdf = file.type === 'application/pdf';
+    if(!isImage && !isPdf){ toast('Please choose an image or PDF file.','error'); return; }
+    // Images get compressed hard below, so they can start larger; PDFs
+    // can't be shrunk, so keep the raw cap tighter (base64 inflates size
+    // by ~33%, and this then has to travel through Realtime Database).
+    const maxRaw = isImage ? 12*1024*1024 : 6*1024*1024;
+    if(file.size > maxRaw){ toast('That file is over ' + Math.round(maxRaw/1024/1024) + 'MB — please use a smaller one.','error'); return; }
+    if(!auth.currentUser){ toast('You need to be signed in to upload files.','error'); return; }
+
+    const originalLabel = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = 'Processing…';
+
+    try{
+      let dataUrl, kind;
+      if(isImage){
+        dataUrl = await readAndCompressImage(file, 1600, 0.82);
+        kind = 'image';
+      } else {
+        dataUrl = await readFileAsDataUrl(file);
+        kind = 'pdf';
+      }
+      const approxKB = Math.round(dataUrl.length * 0.75 / 1024);
+      if(approxKB > 8000){
+        toast('That file is ~' + approxKB + 'KB, which is quite large for the database — consider a smaller one.', 'error');
+      }
+
+      btn.textContent = 'Saving…';
+      const fileKey = uid('file');
+      await rtdb.ref('files/' + fileKey).set({
+        name: file.name,
+        kind,
+        dataUrl,
+        size: dataUrl.length,
+        uploadedAt: Date.now(),
+        uploadedBy: auth.currentUser.email || auth.currentUser.uid
+      });
+
+      const pointer = RTDB_PTR_PREFIX + fileKey;
+      // If this field already pointed at an older file, clean it up so
+      // the database doesn't accumulate orphaned records.
+      if(isRtdbPointer(hidden.value) && hidden.value !== pointer){
+        rtdb.ref('files/' + hidden.value.slice(RTDB_PTR_PREFIX.length)).remove().catch(()=>{});
+      }
+      fileRecordCache.set(pointer, { name: file.name, kind, dataUrl, size: dataUrl.length });
+      hidden.value = pointer;
+      preview.innerHTML = fileChipHtmlResolved(dataUrl, kind, file.name);
+      toast('File uploaded (' + approxKB + 'KB).','success');
+    }catch(err){
+      let msg = err.message;
+      if(err.code === 'PERMISSION_DENIED'){
+        msg = 'Permission denied — make sure Realtime Database Rules allow signed-in writes under /files (see the rules snippet in the setup notes) and that Realtime Database is enabled for this project.';
+      }
+      toast('Upload failed: ' + msg, 'error');
+    }finally{
+      btn.disabled = false;
+      btn.textContent = originalLabel;
+    }
+  });
+  if(removeBtn){
+    removeBtn.addEventListener('click', ()=>{
+      if(isRtdbPointer(hidden.value)){
+        rtdb.ref('files/' + hidden.value.slice(RTDB_PTR_PREFIX.length)).remove().catch(()=>{});
+      }
+      hidden.value = '';
+      preview.innerHTML = '<span class="file-empty">No file attached</span>';
+    });
+  }
+}
+/* ------------------------------------------------------------
+   PROJECT IMAGE UPLOAD (upload / preview / change / delete)
+   Same backend as wireFileField() above — base64 stored under
+   Realtime Database files/{fileId}, only a "rtdb:{fileId}"
+   pointer kept on the item — but restricted to images only and
+   rendered as a full-width cover preview instead of a small chip,
+   since this is the project's display photo rather than an
+   attached document.
+   ------------------------------------------------------------ */
+function wireImageField(key){
+  const btn = document.getElementById('imagebtn_'+key);
+  const removeBtn = document.getElementById('imageremovebtn_'+key);
+  const input = document.getElementById('imageinput_'+key);
+  const hidden = document.getElementById('f_'+key);
+  const preview = document.getElementById('imagepreview_'+key);
+  if(!btn || !input) return;
+  btn.addEventListener('click', ()=> input.click());
+  input.addEventListener('change', async ()=>{
+    const file = input.files[0];
+    input.value = '';
+    if(!file) return;
+    if(!file.type.startsWith('image/')){ toast('Please choose an image file.','error'); return; }
+    const maxRaw = 12*1024*1024;
+    if(file.size > maxRaw){ toast('That image is over ' + Math.round(maxRaw/1024/1024) + 'MB — please use a smaller one.','error'); return; }
+    if(!auth.currentUser){ toast('You need to be signed in to upload images.','error'); return; }
+
+    const originalLabel = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = 'Processing…';
+    try{
+      const dataUrl = await readAndCompressImage(file, 1200, 0.82);
+      const approxKB = Math.round(dataUrl.length * 0.75 / 1024);
+      if(approxKB > 8000){
+        toast('That image is ~' + approxKB + 'KB, which is quite large for the database — consider a smaller one.', 'error');
+      }
+
+      btn.textContent = 'Saving…';
+      const fileKey = uid('img');
+      await rtdb.ref('files/' + fileKey).set({
+        name: file.name,
+        kind: 'image',
+        dataUrl,
+        size: dataUrl.length,
+        uploadedAt: Date.now(),
+        uploadedBy: auth.currentUser.email || auth.currentUser.uid
+      });
+
+      const pointer = RTDB_PTR_PREFIX + fileKey;
+      // If this field already pointed at an older image, clean it up so
+      // the database doesn't accumulate orphaned records.
+      if(isRtdbPointer(hidden.value) && hidden.value !== pointer){
+        rtdb.ref('files/' + hidden.value.slice(RTDB_PTR_PREFIX.length)).remove().catch(()=>{});
+      }
+      fileRecordCache.set(pointer, { name: file.name, kind:'image', dataUrl, size: dataUrl.length });
+      hidden.value = pointer;
+      preview.innerHTML = `<img src="${dataUrl}" alt="">`;
+      toast('Image uploaded (' + approxKB + 'KB).','success');
+    }catch(err){
+      let msg = err.message;
+      if(err.code === 'PERMISSION_DENIED'){
+        msg = 'Permission denied — make sure Realtime Database Rules allow signed-in writes under /files (see the rules snippet in the setup notes) and that Realtime Database is enabled for this project.';
+      }
+      toast('Upload failed: ' + msg, 'error');
+    }finally{
+      btn.disabled = false;
+      btn.textContent = hidden.value ? 'Change image' : originalLabel;
+    }
+  });
+  if(removeBtn){
+    removeBtn.addEventListener('click', ()=>{
+      if(!hidden.value){ toast('No image attached.'); return; }
+      if(isRtdbPointer(hidden.value)){
+        rtdb.ref('files/' + hidden.value.slice(RTDB_PTR_PREFIX.length)).remove().catch(()=>{});
+      }
+      hidden.value = '';
+      preview.innerHTML = '<span class="image-preview-empty">NO IMAGE</span>';
+      btn.textContent = 'Upload image';
+    });
+  }
+}
+
+function openItemForm({title, schema, data, onSave}){
+  document.getElementById('itemModalTitle').textContent = title;
+  document.getElementById('itemModalBody').innerHTML = schema.map(f => fieldHtml(f, data ? data[f.key] : (f.type==='checkbox'? false : (f.type==='tags'?[]:'')))).join('');
+  schema.forEach(f => { if(f.type === 'file') wireFileField(f.key); if(f.type === 'image') wireImageField(f.key); });
+  hydrateFilePreviews(schema, data);
+  hydrateImagePreviews(schema, data);
+  currentSave = { schema, onSave };
+  document.getElementById('itemModal').classList.add('open');
+  const firstInput = document.getElementById('itemModalBody').querySelector('input,textarea,select');
+  if(firstInput) setTimeout(()=>firstInput.focus(), 50);
+}
+function closeItemForm(){ document.getElementById('itemModal').classList.remove('open'); currentSave = null; }
+document.getElementById('itemModalClose').addEventListener('click', closeItemForm);
+document.getElementById('itemModalCancel').addEventListener('click', closeItemForm);
+document.getElementById('itemModal').addEventListener('click', e=>{ if(e.target.id==='itemModal') closeItemForm(); });
+document.getElementById('itemModalSave').addEventListener('click', ()=>{
+  if(!currentSave) return;
+  const { schema, onSave } = currentSave;
+  const result = {};
+  for(const f of schema){
+    const node = document.getElementById('f_'+f.key);
+    if(f.type === 'checkbox') result[f.key] = node.checked;
+    else if(f.type === 'tags') result[f.key] = node.value.split(',').map(s=>s.trim()).filter(Boolean);
+    else result[f.key] = node.value.trim();
+    if(f.required && (result[f.key] === '' || result[f.key] == null)){
+      toast('Please fill in "'+f.label+'".', 'error');
+      node.focus();
+      return;
+    }
+  }
+  onSave(result);
+  closeItemForm();
+});
+
+let confirmCb = null;
+function askConfirm(title, body, onOk){
+  document.getElementById('confirmTitle').textContent = title;
+  document.getElementById('confirmBody').textContent = body;
+  confirmCb = onOk;
+  document.getElementById('confirmModal').classList.add('open');
+}
+document.getElementById('confirmCancel').addEventListener('click', ()=>{ document.getElementById('confirmModal').classList.remove('open'); confirmCb=null; });
+document.getElementById('confirmModal').addEventListener('click', e=>{ if(e.target.id==='confirmModal'){ document.getElementById('confirmModal').classList.remove('open'); confirmCb=null; } });
+document.getElementById('confirmOk').addEventListener('click', ()=>{
+  if(confirmCb) confirmCb();
+  document.getElementById('confirmModal').classList.remove('open');
+  confirmCb = null;
+});
+document.addEventListener('keydown', e=>{
+  if(e.key==='Escape'){ closeItemForm(); document.getElementById('confirmModal').classList.remove('open'); }
+});
+
+function moveItem(arr, index, dir){
+  const to = index + dir;
+  if(to < 0 || to >= arr.length) return;
+  [arr[index], arr[to]] = [arr[to], arr[index]];
+}
+
+/* generic action row for a card: up/down/edit/delete/feature */
+function actionButtons({onUp, onDown, onEdit, onDelete, onFeature, featured}){
+  const wrap = el('div','item-actions');
+  if(onFeature){
+    const b = el('button','btn-icon', featureIcon(featured));
+    b.title='Toggle featured'; b.addEventListener('click', onFeature); wrap.appendChild(b);
+  }
+  if(onUp){ const b=el('button','btn-icon','<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 15l-6-6-6 6"/></svg>'); b.title='Move up'; b.addEventListener('click', onUp); wrap.appendChild(b); }
+  if(onDown){ const b=el('button','btn-icon','<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>'); b.title='Move down'; b.addEventListener('click', onDown); wrap.appendChild(b); }
+  const e = el('button','btn-icon','<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>');
+  e.title='Edit'; e.addEventListener('click', onEdit); wrap.appendChild(e);
+  const d = el('button','btn-icon','<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>');
+  d.title='Delete'; d.style.color='var(--red)'; d.addEventListener('click', onDelete); wrap.appendChild(d);
+  return wrap;
+}
+function featureIcon(on){ return `<svg width="14" height="14" viewBox="0 0 24 24" fill="${on?'currentColor':'none'}" stroke="currentColor" stroke-width="1.6"><path d="M12 2l3.1 6.3 7 1-5 4.9 1.2 6.9L12 17.8 5.7 21l1.2-6.9-5-4.9 7-1L12 2Z"/></svg>`; }
+
+/* ============================================================
+   PROFILE
+   ============================================================ */
+function renderProfile(){
+  document.getElementById('p_name').value = DATA.profile.name;
+  document.getElementById('p_shortName').value = DATA.profile.shortName;
+  document.getElementById('p_email').value = DATA.profile.email;
+  renderProfilePhotoPreview();
+}
+function renderProfilePhotoPreview(){
+  const img = document.getElementById('photoPreview');
+  const empty = document.getElementById('photoPreviewEmpty');
+  if(DATA.profile.photo){
+    img.src = DATA.profile.photo;
+    img.style.display = 'block';
+    empty.style.display = 'none';
+  } else {
+    img.removeAttribute('src');
+    img.style.display = 'none';
+    empty.style.display = 'block';
+  }
+}
+document.getElementById('saveProfileBtn').addEventListener('click', ()=>{
+  const name = document.getElementById('p_name').value.trim();
+  const shortName = document.getElementById('p_shortName').value.trim();
+  const email = document.getElementById('p_email').value.trim();
+  if(!name || !shortName || !email){ toast('Please fill in all profile fields.','error'); return; }
+  // keep the existing photo — this form doesn't touch it
+  DATA.profile = { ...DATA.profile, name, shortName, email };
+  commit();
+  toast('Profile saved.','success');
+});
+
+/* ------------------------------------------------------------
+   Profile photo — resized/compressed client-side to a base64
+   data URL before it's stored, so it travels safely inside
+   DATA.profile.photo (localStorage + the JSONBin API, same as
+   every other field on this page).
+   ------------------------------------------------------------ */
+function readAndCompressImage(file, maxDim, quality){
+  return new Promise((resolve, reject)=>{
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        let { width, height } = img;
+        if(width > height && width > maxDim){ height = Math.round(height * (maxDim/width)); width = maxDim; }
+        else if(height >= width && height > maxDim){ width = Math.round(width * (maxDim/height)); height = maxDim; }
+        const canvas = document.createElement('canvas');
+        canvas.width = width; canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, width, height);
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      };
+      img.onerror = () => reject(new Error('Could not read that image file.'));
+      img.src = reader.result;
+    };
+    reader.onerror = () => reject(new Error('Could not read that file.'));
+    reader.readAsDataURL(file);
+  });
+}
+document.getElementById('p_photoBtn').addEventListener('click', ()=>{
+  document.getElementById('p_photoInput').click();
+});
+document.getElementById('p_photoInput').addEventListener('change', async (e)=>{
+  const file = e.target.files[0];
+  e.target.value = ''; // allow picking the same file again later
+  if(!file) return;
+  if(!file.type.startsWith('image/')){ toast('Please choose an image file.','error'); return; }
+  try{
+    const dataUrl = await readAndCompressImage(file, 640, 0.82);
+    const approxKB = Math.round(dataUrl.length * 0.75 / 1024);
+    if(approxKB > 350){
+      toast('That photo is ' + approxKB + 'KB and may be slow to sync or exceed the API\'s free size limit — consider a smaller/simpler image.', 'error');
+    }
+    DATA.profile.photo = dataUrl;
+    commit();
+    renderProfilePhotoPreview();
+    toast('Photo updated (' + approxKB + 'KB).', 'success');
+  }catch(err){
+    toast(err.message, 'error');
+  }
+});
+document.getElementById('p_photoRemoveBtn').addEventListener('click', ()=>{
+  if(!DATA.profile.photo){ toast('No photo set.'); return; }
+  askConfirm('Remove profile photo?', 'The portfolio hero will fall back to the circuit graphic.', ()=>{
+    DATA.profile.photo = '';
+    commit();
+    renderProfilePhotoPreview();
+    toast('Photo removed.');
+  });
+});
+
+/* ============================================================
+   EDUCATION
+   ============================================================ */
+const educationSchema = [
+  { key:'title', label:'Title', required:true },
+  { key:'org', label:'Organization / track' },
+  { key:'duration', label:'Duration', placeholder:'e.g. 3 Years' },
+  { key:'featured', label:'Highlight this node on the timeline', type:'checkbox' },
+  { key:'body', label:'Description', type:'textarea', required:true },
+  { key:'tags', label:'Tags', type:'tags' }
+];
+function renderEducationList(){
+  const wrap = document.getElementById('educationList');
+  wrap.innerHTML = '';
+  if(!DATA.education.length){ wrap.appendChild(emptyState('No journey entries yet','Add your education, training tracks or programs to build the timeline.')); return; }
+  DATA.education.forEach((item, i)=>{
+    const card = el('div','item-card');
+    card.innerHTML = `<div class="item-main"><h4>${esc(item.title)} ${item.featured?'<span class="chip featured">★ Featured</span>':''}</h4>
+      <div class="item-sub">${esc(item.org||'')} ${item.duration?' · '+esc(item.duration):''}</div>
+      <div class="item-desc">${esc(item.body)}</div>
+      <div class="item-tags">${(item.tags||[]).map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div></div>`;
+    card.appendChild(actionButtons({
+      onUp: i>0 ? ()=>{ moveItem(DATA.education,i,-1); commit(); renderEducationList(); } : null,
+      onDown: i<DATA.education.length-1 ? ()=>{ moveItem(DATA.education,i,1); commit(); renderEducationList(); } : null,
+      onEdit: ()=> openItemForm({ title:'Edit journey entry', schema:educationSchema, data:item, onSave:(vals)=>{ Object.assign(item, vals); commit(); renderEducationList(); toast('Entry updated.','success'); } }),
+      onDelete: ()=> askConfirm('Delete this entry?', item.title, ()=>{ DATA.education.splice(i,1); commit(); renderEducationList(); toast('Entry deleted.'); }),
+      onFeature: ()=>{ item.featured = !item.featured; commit(); renderEducationList(); },
+      featured:item.featured
+    }));
+    wrap.appendChild(card);
+  });
+}
+document.getElementById('addEducationBtn').addEventListener('click', ()=>{
+  openItemForm({ title:'Add journey entry', schema:educationSchema, data:null, onSave:(vals)=>{
+    DATA.education.push({ id:uid('edu'), ...vals });
+    commit(); renderEducationList(); toast('Entry added.','success');
+  }});
+});
+
+/* ============================================================
+   SKILLS
+   ============================================================ */
+const skillsSchema = [
+  { key:'name', label:'Category name', required:true },
+  { key:'accent', label:'Accent color', type:'select', options:[
+    {value:'var(--electric-blue)',label:'Electric blue'},
+    {value:'var(--teal)',label:'Teal'},
+    {value:'var(--indigo)',label:'Indigo'},
+    {value:'var(--pink)',label:'Pink'}
+  ]},
+  { key:'desc', label:'Description' },
+  { key:'items', label:'Skills', type:'tags', hint:'Comma-separated, e.g. ESP32, Sensors, UART' }
+];
+function slugKey(name){ return String(name||'').toLowerCase().trim().replace(/[^a-z0-9]+/g,'') || uid('cat'); }
+function renderSkillsList(){
+  const wrap = document.getElementById('skillsList');
+  wrap.innerHTML = '';
+  if(!DATA.skills.length){ wrap.appendChild(emptyState('No skill categories yet','Group your technical skills into categories like Embedded Systems or Web Development.')); return; }
+  DATA.skills.forEach((item, i)=>{
+    const card = el('div','item-card');
+    card.innerHTML = `<div class="item-main"><h4>${esc(item.name)}</h4>
+      <div class="item-sub">${esc(item.desc||'')}</div>
+      <div class="item-tags">${(item.items||[]).map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div></div>`;
+    card.appendChild(actionButtons({
+      onUp: i>0 ? ()=>{ moveItem(DATA.skills,i,-1); commit(); renderSkillsList(); } : null,
+      onDown: i<DATA.skills.length-1 ? ()=>{ moveItem(DATA.skills,i,1); commit(); renderSkillsList(); } : null,
+      onEdit: ()=> openItemForm({ title:'Edit skill category', schema:skillsSchema, data:item, onSave:(vals)=>{ item.key = slugKey(vals.name); Object.assign(item, vals); commit(); renderSkillsList(); toast('Category updated.','success'); } }),
+      onDelete: ()=> askConfirm('Delete this category?', item.name, ()=>{ DATA.skills.splice(i,1); commit(); renderSkillsList(); toast('Category deleted.'); })
+    }));
+    wrap.appendChild(card);
+  });
+}
+document.getElementById('addSkillBtn').addEventListener('click', ()=>{
+  openItemForm({ title:'Add skill category', schema:skillsSchema, data:null, onSave:(vals)=>{
+    DATA.skills.push({ key:slugKey(vals.name), ...vals });
+    commit(); renderSkillsList(); toast('Category added.','success');
+  }});
+});
+
+/* ============================================================
+   SERVICES
+   ============================================================ */
+const servicesSchema = [
+  { key:'name', label:'Service name', required:true },
+  { key:'desc', label:'Description', type:'textarea', required:true }
+];
+function renderServicesList(){
+  const wrap = document.getElementById('servicesList');
+  wrap.innerHTML = '';
+  if(!DATA.services.length){ wrap.appendChild(emptyState('No services yet','List the capability areas you want visitors to see.')); return; }
+  DATA.services.forEach((item, i)=>{
+    const card = el('div','item-card');
+    card.innerHTML = `<div class="item-main"><h4>${esc(item.name)}</h4><div class="item-desc">${esc(item.desc)}</div></div>`;
+    card.appendChild(actionButtons({
+      onUp: i>0 ? ()=>{ moveItem(DATA.services,i,-1); commit(); renderServicesList(); } : null,
+      onDown: i<DATA.services.length-1 ? ()=>{ moveItem(DATA.services,i,1); commit(); renderServicesList(); } : null,
+      onEdit: ()=> openItemForm({ title:'Edit service', schema:servicesSchema, data:item, onSave:(vals)=>{ Object.assign(item, vals); commit(); renderServicesList(); toast('Service updated.','success'); } }),
+      onDelete: ()=> askConfirm('Delete this service?', item.name, ()=>{ DATA.services.splice(i,1); commit(); renderServicesList(); toast('Service deleted.'); })
+    }));
+    wrap.appendChild(card);
+  });
+}
+document.getElementById('addServiceBtn').addEventListener('click', ()=>{
+  openItemForm({ title:'Add service', schema:servicesSchema, data:null, onSave:(vals)=>{
+    DATA.services.push({ ...vals });
+    commit(); renderServicesList(); toast('Service added.','success');
+  }});
+});
+
+/* ============================================================
+   PROJECTS
+   ============================================================ */
+const projectsSchema = [
+  { key:'title', label:'Title', required:true },
+  { key:'category', label:'Category', required:true, placeholder:'Embedded / Robotics / IoT / Web' },
+  { key:'image', label:'Project image', type:'image', hint:'Cover photo shown on the project card. JPG or PNG, resized automatically.' },
+  { key:'featured', label:'Feature this project', type:'checkbox' },
+  { key:'summary', label:'Short summary', type:'textarea', required:true },
+  { key:'details', label:'Full details', type:'textarea', required:true },
+  { key:'tags', label:'Technologies / tags', type:'tags' },
+  { key:'docUrl', label:'Documentation (image or PDF)', type:'file', hint:'Datasheet, report, wiring diagram, screenshot, etc. Shown as a download link on the project.' }
+];
+function renderProjectFilters(){
+  const cats = ['All', ...new Set(DATA.projects.map(p=>p.category).filter(Boolean))];
+  const wrap = document.getElementById('projectFilterRow');
+  wrap.innerHTML = '';
+  cats.forEach(c=>{
+    const b = el('button','filter-btn'+(c===activeProjectFilter?' active':''), esc(c));
+    b.addEventListener('click', ()=>{ activeProjectFilter = c; renderProjectFilters(); renderProjectsList(); });
+    wrap.appendChild(b);
+  });
+}
+function renderProjectsList(){
+  const wrap = document.getElementById('projectsList');
+  const q = document.getElementById('projectSearch').value.trim().toLowerCase();
+  wrap.innerHTML = '';
+  const filtered = DATA.projects.filter((p,i)=>{
+    p.__i = i;
+    const matchesCat = activeProjectFilter==='All' || p.category===activeProjectFilter;
+    const hay = (p.title+' '+p.summary+' '+(p.tags||[]).join(' ')).toLowerCase();
+    return matchesCat && (!q || hay.includes(q));
+  });
+  if(!filtered.length){ wrap.appendChild(emptyState('No projects match', q?'Try a different search term.':'Add your first project to get started.')); return; }
+  filtered.forEach(item=>{
+    const i = item.__i;
+    const card = el('div','item-card');
+    card.innerHTML = `<div class="item-main"><h4>${esc(item.title)} ${item.featured?'<span class="chip featured">★ Featured</span>':''}<span class="chip">${esc(item.category)}</span></h4>
+      <div class="item-desc">${esc(item.summary)}</div>
+      <div class="item-tags">${(item.tags||[]).map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div></div>`;
+    card.appendChild(actionButtons({
+      onEdit: ()=> openItemForm({ title:'Edit project', schema:projectsSchema, data:item, onSave:(vals)=>{ Object.assign(item, vals); commit(); renderProjectFilters(); renderProjectsList(); toast('Project updated.','success'); } }),
+      onDelete: ()=> askConfirm('Delete this project?', item.title, ()=>{ DATA.projects.splice(i,1); commit(); renderProjectFilters(); renderProjectsList(); toast('Project deleted.'); }),
+      onFeature: ()=>{ item.featured=!item.featured; commit(); renderProjectsList(); },
+      featured:item.featured
+    }));
+    wrap.appendChild(card);
+  });
+}
+document.getElementById('addProjectBtn').addEventListener('click', ()=>{
+  openItemForm({ title:'Add project', schema:projectsSchema, data:null, onSave:(vals)=>{
+    DATA.projects.push({ id:uid('proj'), ...vals });
+    commit(); renderProjectFilters(); renderProjectsList(); toast('Project added.','success');
+  }});
+});
+document.getElementById('projectSearch').addEventListener('input', renderProjectsList);
+
+/* ============================================================
+   CERTIFICATES
+   ============================================================ */
+const certSchema = [
+  { key:'name', label:'Certificate name', required:true },
+  { key:'issuer', label:'Issuer' },
+  { key:'date', label:'Date', placeholder:'e.g. 2025' },
+  { key:'category', label:'Category', placeholder:'Embedded Systems / Robotics / Web / AI / Other' },
+  { key:'credentialId', label:'Credential ID' },
+  { key:'verifyUrl', label:'Verification URL', type:'url' },
+  { key:'fileUrl', label:'Certificate file (image or PDF)', type:'file', hint:'The certificate scan/photo/PDF itself. Shown as a download link on the portfolio.' },
+  { key:'featured', label:'Feature this certificate', type:'checkbox' }
+];
+function renderCertFilters(){
+  const cats = ['All', ...new Set(DATA.certificates.map(c=>c.category).filter(Boolean))];
+  const wrap = document.getElementById('certFilterRow');
+  wrap.innerHTML = '';
+  cats.forEach(c=>{
+    const b = el('button','filter-btn'+(c===activeCertFilter?' active':''), esc(c));
+    b.addEventListener('click', ()=>{ activeCertFilter = c; renderCertFilters(); renderCertList(); });
+    wrap.appendChild(b);
+  });
+}
+function renderCertList(){
+  const wrap = document.getElementById('certList');
+  const q = document.getElementById('certSearch').value.trim().toLowerCase();
+  wrap.innerHTML = '';
+  const filtered = DATA.certificates.filter((c,i)=>{
+    c.__i = i;
+    const matchesCat = activeCertFilter==='All' || c.category===activeCertFilter;
+    const hay = (c.name+' '+(c.issuer||'')+' '+(c.category||'')).toLowerCase();
+    return matchesCat && (!q || hay.includes(q));
+  });
+  if(!filtered.length){
+    wrap.appendChild(emptyState(
+      DATA.certificates.length ? 'No certificates match' : 'No certificates yet',
+      DATA.certificates.length ? 'Try a different search or filter.' : 'Start building your credential library — add your first certificate.'
+    ));
+    return;
+  }
+  filtered.forEach(item=>{
+    const i = item.__i;
+    const card = el('div','item-card');
+    card.innerHTML = `<div class="item-main"><h4>${esc(item.name)} ${item.featured?'<span class="chip featured">★ Featured</span>':''}</h4>
+      <div class="item-sub">${esc(item.issuer||'')}${item.date?' · '+esc(item.date):''}${item.category?' · '+esc(item.category):''}</div>
+      ${item.verifyUrl?`<div class="item-tags"><span class="chip">🔗 ${esc(item.verifyUrl)}</span></div>`:''}</div>`;
+    card.appendChild(actionButtons({
+      onEdit: ()=> openItemForm({ title:'Edit certificate', schema:certSchema, data:item, onSave:(vals)=>{ Object.assign(item, vals); commit(); renderCertFilters(); renderCertList(); toast('Certificate updated.','success'); } }),
+      onDelete: ()=> askConfirm('Delete this certificate?', item.name, ()=>{ DATA.certificates.splice(i,1); commit(); renderCertFilters(); renderCertList(); toast('Certificate deleted.'); }),
+      onFeature: ()=>{ item.featured=!item.featured; commit(); renderCertList(); },
+      featured:item.featured
+    }));
+    wrap.appendChild(card);
+  });
+}
+document.getElementById('addCertBtn').addEventListener('click', ()=>{
+  openItemForm({ title:'Add certificate', schema:certSchema, data:null, onSave:(vals)=>{
+    DATA.certificates.push({ id:uid('cert'), ...vals });
+    commit(); renderCertFilters(); renderCertList(); toast('Certificate added.','success');
+  }});
+});
+document.getElementById('certSearch').addEventListener('input', renderCertList);
+
+/* ============================================================
+   STATS
+   ============================================================ */
+const statsSchema = [
+  { key:'value', label:'Number', required:true, placeholder:'e.g. 5' },
+  { key:'suffix', label:'Suffix', placeholder:'e.g. +' },
+  { key:'label', label:'Label', required:true, placeholder:'e.g. HANDS-ON PROJECTS' }
+];
+function renderStatsList(){
+  const wrap = document.getElementById('statsList');
+  wrap.innerHTML = '';
+  if(!DATA.stats.length){ wrap.appendChild(emptyState('No stats yet','Add the numbers you want to highlight — real, verifiable figures only.')); return; }
+  DATA.stats.forEach((item, i)=>{
+    const card = el('div','item-card');
+    card.innerHTML = `<div class="item-main"><h4>${esc(item.value)}${esc(item.suffix)}</h4><div class="item-sub">${esc(item.label)}</div></div>`;
+    card.appendChild(actionButtons({
+      onUp: i>0 ? ()=>{ moveItem(DATA.stats,i,-1); commit(); renderStatsList(); } : null,
+      onDown: i<DATA.stats.length-1 ? ()=>{ moveItem(DATA.stats,i,1); commit(); renderStatsList(); } : null,
+      onEdit: ()=> openItemForm({ title:'Edit stat', schema:statsSchema, data:item, onSave:(vals)=>{ Object.assign(item, vals); commit(); renderStatsList(); toast('Stat updated.','success'); } }),
+      onDelete: ()=> askConfirm('Delete this stat?', item.label, ()=>{ DATA.stats.splice(i,1); commit(); renderStatsList(); toast('Stat deleted.'); })
+    }));
+    wrap.appendChild(card);
+  });
+}
+document.getElementById('addStatBtn').addEventListener('click', ()=>{
+  openItemForm({ title:'Add stat', schema:statsSchema, data:null, onSave:(vals)=>{
+    DATA.stats.push({ ...vals });
+    commit(); renderStatsList(); toast('Stat added.','success');
+  }});
+});
+
+/* ============================================================
+   SEO
+   ============================================================ */
+function renderSeo(){
+  document.getElementById('seo_title').value = DATA.seo.title || '';
+  document.getElementById('seo_desc').value = DATA.seo.desc || '';
+  document.getElementById('seo_image').value = DATA.seo.image || '';
+}
+document.getElementById('saveSeoBtn').addEventListener('click', ()=>{
+  DATA.seo = {
+    title: document.getElementById('seo_title').value.trim(),
+    desc: document.getElementById('seo_desc').value.trim(),
+    image: document.getElementById('seo_image').value.trim()
+  };
+  commit();
+  toast('SEO settings saved.','success');
+});
+
+/* ============================================================
+   EMPTY STATE HELPER
+   ============================================================ */
+function emptyState(title, body){
+  const d = el('div','empty');
+  d.innerHTML = `<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+    <h4>${esc(title)}</h4><p>${esc(body)}</p>`;
+  return d;
+}
+
+/* ============================================================
+   OVERVIEW COUNTS
+   ============================================================ */
+function refreshCounts(){
+  const counts = {
+    education: DATA.education.length,
+    skills: DATA.skills.length,
+    services: DATA.services.length,
+    projects: DATA.projects.length,
+    certificates: DATA.certificates.length,
+    stats: DATA.stats.length
+  };
+  Object.entries(counts).forEach(([k,v])=>{
+    document.querySelectorAll(`[data-count="${k}"]`).forEach(n=>n.textContent = v);
+  });
+  document.querySelectorAll('[data-stat]').forEach(n=>{
+    const key = n.dataset.stat;
+    n.textContent = counts[key] != null ? counts[key] : 0;
+  });
+}
+
+/* ============================================================
+   RENDER ALL
+   ============================================================ */
+function renderAll(){
+  renderProfile();
+  renderEducationList();
+  renderSkillsList();
+  renderServicesList();
+  renderProjectFilters(); renderProjectsList();
+  renderCertFilters(); renderCertList();
+  renderStatsList();
+  renderSeo();
+  refreshCounts();
+}
+
+/* ============================================================
+   EXPORT / IMPORT
+   ============================================================ */
+function exportableData(){
+  // strip internal helper fields before export
+  const clone = JSON.parse(JSON.stringify(DATA));
+  clone.projects.forEach(p=>delete p.__i);
+  clone.certificates.forEach(c=>delete c.__i);
+  return clone;
+}
+function refreshJsonPreview(){
+  document.getElementById('jsonPreview').textContent = JSON.stringify(exportableData(), null, 2);
+}
+document.getElementById('refreshJsonBtn').addEventListener('click', refreshJsonPreview);
+document.getElementById('copyJsonBtn').addEventListener('click', ()=>{
+  refreshJsonPreview();
+  const text = document.getElementById('jsonPreview').textContent;
+  navigator.clipboard ? navigator.clipboard.writeText(text).then(()=>toast('JSON copied to clipboard.','success')).catch(()=>toast('Could not copy — select and copy manually.','error')) : toast('Clipboard not available in this browser.','error');
+});
+document.getElementById('downloadJsonBtn').addEventListener('click', ()=>{
+  const text = JSON.stringify(exportableData(), null, 2);
+  const blob = new Blob([text], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'portfolio-data.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  toast('Downloaded portfolio-data.json','success');
+});
+document.getElementById('quickExportBtn').addEventListener('click', ()=>{
+  document.querySelector('.nav-item[data-panel="export"]').click();
+  document.getElementById('downloadJsonBtn').click();
+});
+document.getElementById('importJsonBtn').addEventListener('click', ()=>{
+  const raw = document.getElementById('importBox').value.trim();
+  if(!raw){ toast('Paste some JSON first.','error'); return; }
+  try{
+    const parsed = JSON.parse(raw);
+    if(!parsed.profile || !Array.isArray(parsed.projects)){ throw new Error('shape'); }
+    DATA = Object.assign(defaultData(), parsed);
+    commit();
+    renderAll();
+    toast('Data imported.','success');
+  }catch(err){
+    toast('That JSON doesn\'t look valid — check the format and try again.','error');
+  }
+});
+
+/* ============================================================
+   API & SYNC (Firebase Firestore)
+   ============================================================ */
+document.getElementById('pushFirestoreBtn').addEventListener('click', async ()=>{
+  clearTimeout(autoSyncTimer);
+  const ok = await syncToFirestore();
+  if(ok) toast('Pushed current data to Firestore.','success');
+});
+document.getElementById('pullFirestoreBtn').addEventListener('click', async ()=>{
+  setSync('busy');
+  try{
+    const snap = await PORTFOLIO_DOC.get();
+    if(!snap.exists){ throw new Error('No document found yet — push first.'); }
+    DATA = Object.assign(defaultData(), snap.data());
+    persistLocal();
+    renderAll();
+    setSync('synced');
+    toast('Pulled data from Firestore.','success');
+  }catch(err){
+    setSync('error');
+    toast('Pull failed: ' + err.message, 'error');
+  }
+});
+document.getElementById('syncNowBtn').addEventListener('click', ()=>{
+  document.getElementById('pushFirestoreBtn').click();
+});
+
+/* ============================================================
+   BOOT
+   ============================================================ */
+boot();
+</script>
+</body>
+</html>
