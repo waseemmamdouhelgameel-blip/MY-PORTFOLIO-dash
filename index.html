@@ -15,15 +15,15 @@
    TOKENS — mirrors the public portfolio's visual identity
    ============================================================ */
 :root{
-  --dark:#05070b;
+  --dark:#0a1a22;
   --dark-light:#0b1220;
   --panel:#0d1420;
   --panel-2:#0f1726;
-  --border:rgba(0,191,255,.14);
-  --border-strong:rgba(0,191,255,.32);
+  --border:rgba(232,164,92,.14);
+  --border-strong:rgba(232,164,92,.32);
 
-  --electric-blue:#00BFFF;
-  --electric-blue-bright:#00E5FF;
+  --electric-blue:#e8a45c;
+  --electric-blue-bright:#f4c38a;
   --indigo:#6366f1;
   --pink:#ec4899;
   --teal:#14b8a6;
@@ -70,13 +70,13 @@ h1,h2,h3,h4{font-family:var(--font-display);font-weight:600;letter-spacing:-.01e
 #loginGate{
   min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;
   background:
-    radial-gradient(circle at 20% 20%, rgba(0,191,255,.12), transparent 45%),
+    radial-gradient(circle at 20% 20%, rgba(232,164,92,.12), transparent 45%),
     radial-gradient(circle at 80% 80%, rgba(99,102,241,.10), transparent 45%),
     var(--dark);
 }
 .gate-card{
   width:100%;max-width:400px;background:var(--panel);border:1px solid var(--border-strong);
-  border-radius:var(--radius-lg);padding:36px 32px;box-shadow:0 40px 100px -30px rgba(0,191,255,.2);
+  border-radius:var(--radius-lg);padding:36px 32px;box-shadow:0 40px 100px -30px rgba(232,164,92,.2);
 }
 .gate-mark{
   width:44px;height:44px;border-radius:10px;background:var(--dark-light);border:1px solid var(--border-strong);
@@ -108,7 +108,7 @@ h1,h2,h3,h4{font-family:var(--font-display);font-weight:600;letter-spacing:-.01e
   width:100%;background:var(--dark-light);border:1px solid var(--border);border-radius:9px;
   padding:11px 13px;color:var(--white);font-size:.9rem;transition:.2s;
 }
-.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--electric-blue);box-shadow:0 0 0 3px rgba(0,191,255,.12)}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--electric-blue);box-shadow:0 0 0 3px rgba(232,164,92,.12)}
 .field textarea{resize:vertical;min-height:88px}
 .field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a95a8' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:16px}
 .checkbox-field label.switch-row{
@@ -133,7 +133,7 @@ h1,h2,h3,h4{font-family:var(--font-display);font-weight:600;letter-spacing:-.01e
 .switch-row input{display:none}
 .switch{width:38px;height:22px;border-radius:999px;background:var(--dark-light);border:1px solid var(--border-strong);position:relative;transition:.2s;flex:none}
 .switch::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--muted);transition:.2s}
-.switch-row input:checked + .switch{background:rgba(0,191,255,.25);border-color:var(--electric-blue)}
+.switch-row input:checked + .switch{background:rgba(232,164,92,.25);border-color:var(--electric-blue)}
 .switch-row input:checked + .switch::after{transform:translateX(16px);background:var(--electric-blue-bright)}
 
 .btn{
@@ -142,9 +142,9 @@ h1,h2,h3,h4{font-family:var(--font-display);font-weight:600;letter-spacing:-.01e
   transition:.2s var(--ease);white-space:nowrap;border:1px solid transparent;
 }
 .btn-primary{background:linear-gradient(135deg,var(--electric-blue),var(--electric-blue-bright));color:#03151f}
-.btn-primary:hover{transform:translateY(-1px);box-shadow:0 10px 24px -10px rgba(0,191,255,.55)}
-.btn-ghost{border-color:var(--border-strong);background:rgba(0,191,255,.04);color:var(--white)}
-.btn-ghost:hover{border-color:var(--electric-blue);background:rgba(0,191,255,.1)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 10px 24px -10px rgba(232,164,92,.55)}
+.btn-ghost{border-color:var(--border-strong);background:rgba(232,164,92,.04);color:var(--white)}
+.btn-ghost:hover{border-color:var(--electric-blue);background:rgba(232,164,92,.1)}
 .btn-danger{border-color:rgba(244,63,94,.4);color:var(--red);background:rgba(244,63,94,.06)}
 .btn-danger:hover{border-color:var(--red);background:rgba(244,63,94,.14)}
 .btn-block{width:100%}
@@ -181,7 +181,7 @@ h1,h2,h3,h4{font-family:var(--font-display);font-weight:600;letter-spacing:-.01e
 }
 .nav-item svg{flex:none;opacity:.85}
 .nav-item:hover{color:var(--white);background:rgba(255,255,255,.03)}
-.nav-item.active{color:var(--electric-blue-bright);background:rgba(0,191,255,.09);border:1px solid var(--border-strong)}
+.nav-item.active{color:var(--electric-blue-bright);background:rgba(232,164,92,.09);border:1px solid var(--border-strong)}
 .nav-item .count{
   margin-left:auto;font-family:var(--font-mono);font-size:.66rem;color:var(--muted-2);
   background:var(--dark-light);border-radius:999px;padding:2px 7px;
@@ -247,7 +247,7 @@ h1,h2,h3,h4{font-family:var(--font-display);font-weight:600;letter-spacing:-.01e
   display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;
   font-family:var(--font-mono);font-size:.66rem;border:1px solid var(--border);color:var(--muted);background:rgba(255,255,255,.02);
 }
-.chip.featured{color:var(--electric-blue-bright);border-color:var(--electric-blue-bright);background:rgba(0,191,255,.08)}
+.chip.featured{color:var(--electric-blue-bright);border-color:var(--electric-blue-bright);background:rgba(232,164,92,.08)}
 .item-actions{display:flex;gap:6px;flex:none}
 
 .empty{
@@ -275,7 +275,7 @@ h1,h2,h3,h4{font-family:var(--font-display);font-weight:600;letter-spacing:-.01e
 .modal{
   background:var(--panel-2);border:1px solid var(--border-strong);border-radius:var(--radius-lg);
   width:100%;max-width:540px;max-height:88vh;overflow-y:auto;transform:translateY(14px) scale(.98);transition:.25s var(--ease);
-  box-shadow:0 40px 100px -30px rgba(0,191,255,.25);
+  box-shadow:0 40px 100px -30px rgba(232,164,92,.25);
 }
 .modal-overlay.open .modal{transform:none}
 .modal-head{display:flex;justify-content:space-between;align-items:center;padding:22px 24px 0}
@@ -318,7 +318,28 @@ h1,h2,h3,h4{font-family:var(--font-display);font-weight:600;letter-spacing:-.01e
 }
 .sidebar-scrim{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:19}
 .sidebar-scrim.on{display:block}
+
+/* ===== visual refresh ===== */
+:root{--dark:#0a1a22;--dark-2:#0c1f29;--dark-light:#0f2530;--panel:#112a36;--panel-2:#15313e;
+--border:rgba(236,226,208,.11);--border-strong:rgba(232,164,92,.55);
+--electric-blue:#e8a45c;--electric-blue-bright:#f4c38a;--indigo:#5fb8ad;--indigo-dark:#3f958c;
+--white:#eef3f1;--muted:#a3b5b9;--muted-2:#78909a;
+--font-display:'Bricolage Grotesque',sans-serif;--font-body:'IBM Plex Sans',sans-serif;
+--radius-sm:6px;--radius-md:10px;--radius-lg:14px}
+h1,h2,h3{letter-spacing:-.02em;text-wrap:balance}
+.btn-primary{background:var(--electric-blue);color:#1b1208;box-shadow:none}
+.btn-primary:hover{background:var(--electric-blue-bright)}
+:focus-visible{outline:2px solid var(--electric-blue);outline-offset:3px}
+
+.sidebar{background:var(--dark-light)}
+.nav-item{border-radius:var(--radius-sm)}
+.nav-item.active{background:var(--panel-2);color:var(--electric-blue-bright);box-shadow:inset 3px 0 var(--electric-blue)}
+.stat-card,.item-card,.modal{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius-lg)}
+.item-card:hover{border-color:var(--border-strong)}
+.item-desc{line-height:1.65;max-width:75ch}
+input:focus,textarea:focus,select:focus{border-color:var(--electric-blue)}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
 
